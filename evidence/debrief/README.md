@@ -6,4 +6,4 @@ The local persistent demo database contains a separate paid policy alongside the
 - [Policyholder statement](debrief-holder.png) shows the same financial history without accounting controls.
 - [Correction preview](debrief-preview.png) shows June 24, 2026 and the $23.02 difference. A July 8 preview showed a $23.01 credit. Neither was submitted.
 
-The database is excluded from Git. A newly seeded database starts unpaid. Follow [the preparation guide](../../DEPLOYMENT.md#prepare-the-reviewer-policies) to recreate the paid example.
+The database is excluded from Git. A newly seeded database starts unpaid. Follow [the preparation guide](../../OPERATIONS.md#prepare-the-reviewer-policies) to recreate the paid example.

@@ -1,5 +1,6 @@
 """Coverage changes on a separate policy in a disposable PostgreSQL schema."""
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from uuid import uuid4
 
 import pytest
@@ -50,7 +51,8 @@ def counts(database):
                 for model in (Coverage, PolicyEvent, LedgerEntry, PaymentOperation)]
 
 
-def test_preview_and_repeated_corrections(client, policy, database):
+def test_preview_and_repeated_corrections(client, policy, database, monkeypatch):
+    monkeypatch.setattr("app.routes.policies.issuance_today", lambda: date(2026, 7, 22))
     path = policy + "/endorsements"
     before = counts(database)
     assert preview(client, path, ADD)["calculation"]["amount_cents"] == 60_493

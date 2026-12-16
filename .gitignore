@@ -13,3 +13,8 @@ dist/
 *.p12
 *.pyc
 .coverage
+
+/AGENTS.md
+/DEPLOYMENT.md
+/REQUIREMENTS.md
+/SUBMISSION.md

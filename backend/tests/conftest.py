@@ -1,4 +1,5 @@
 """Each integration test uses a disposable schema in the local Compose database."""
+from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
@@ -38,7 +39,7 @@ def database():
 
 
 @pytest.fixture
-def client(database):
+def client(database, monkeypatch):
     from app.database import get_session
     from app.main import app
 
@@ -46,6 +47,8 @@ def client(database):
         with Session(database) as session:
             yield session
 
+    # Replay historical workflows as of the original issuance date.
+    monkeypatch.setattr("app.routes.policies.issuance_today", lambda: date(2026, 1, 1))
     app.dependency_overrides[get_session] = test_session
     try:
         with TestClient(app) as client:

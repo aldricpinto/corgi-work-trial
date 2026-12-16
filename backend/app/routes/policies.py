@@ -1,5 +1,7 @@
+from datetime import date, datetime
 from typing import Annotated
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy import select
@@ -32,8 +34,14 @@ def accessible_policy(policy_id: UUID, db: DB, role: Viewer) -> UUID:
 AccessibleID = Annotated[UUID, Depends(accessible_policy)]
 
 
+def issuance_today() -> date:
+    return datetime.now(ZoneInfo("America/New_York")).date()
+
+
 @router.post("", status_code=201, dependencies=[Depends(require_broker)])
 def create_policy(data: PolicyCreate, db: DB, idempotency_key: Annotated[UUID, Header()]) -> PolicyDetail:
+    if data.start_date < issuance_today():
+        raise HTTPException(422, "Start date must be today or later (New York time).")
     # The client reuses this UUID on retries. The primary key prevents a second issuance.
     try:
         with db.begin():

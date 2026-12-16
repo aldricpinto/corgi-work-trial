@@ -1,3 +1,5 @@
+from datetime import date, datetime, timezone
+from unittest.mock import patch
 from uuid import uuid4
 
 from sqlalchemy import func, select
@@ -5,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import SUNRISE_ID
 from app.models import Coverage, LedgerEntry, Policy, PolicyEvent
+from app.routes.policies import issuance_today
 from app.services import policies
 from seed import POLICY_ID, seed
 
@@ -20,6 +23,30 @@ def login(client, role="broker"):
 def application(customer_id=SUNRISE_ID):
     return {"customer_id": str(customer_id), "coverage_name": "General liability",
             "start_date": "2026-01-01", "end_date": "2027-01-01", "full_term_premium_cents": 365_000}
+
+
+def test_issuance_day_uses_new_york_time():
+    with patch("app.routes.policies.datetime") as clock:
+        instant = datetime(2026, 1, 2, 4, 59, tzinfo=timezone.utc)
+        clock.now.side_effect = instant.astimezone
+        assert issuance_today() == date(2026, 1, 1)
+        clock.now.side_effect = instant.replace(hour=5, minute=0).astimezone
+        assert issuance_today() == date(2026, 1, 2)
+
+
+def test_new_policy_dates(client):
+    login(client)
+    for start, end, expected in [
+        ("2025-12-31", "2026-01-02", 422),
+        ("2026-01-02", "2026-01-01", 422),
+        ("2026-01-02", "2026-01-02", 422),
+        ("2026-01-01", "2026-01-02", 201),
+        ("2026-01-02", "2026-02-01", 201),
+    ]:
+        data = application() | {"start_date": start, "end_date": end}
+        response = client.post("/policies", json=data, headers={"Idempotency-Key": str(uuid4())})
+        assert response.status_code == expected
+    assert len(client.get("/policies").json()) == 3  # Seed and two valid policies.
 
 
 def test_issue_and_read_statement_and_history(client):

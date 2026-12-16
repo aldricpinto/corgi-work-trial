@@ -6,13 +6,26 @@ import { Back, ErrorNotice, LoadState } from "../components/Common"
 import { Button } from "../components/ui/button"
 import type { Customer, Detail } from "../types"
 
+const businessDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" })
+
+function anniversary(start: string) {
+  if (!start) return ""
+  const date = new Date(start)
+  date.setUTCFullYear(date.getUTCFullYear() + 1)
+  // February 29 rolls into March in a non-leap year. Use February's last day.
+  if (start.endsWith("-02-29")) date.setUTCDate(0)
+  return date.toISOString().slice(0, 10)
+}
+
 export default function CreatePolicy() {
   type BrokerCustomer = Customer & { quickbooks_customer_id?: string }
   const result = useLoad(() => api<BrokerCustomer[]>("/customers"))
   const [selection, setSelection] = useState("")
   const [created, setCreated] = useState<BrokerCustomer>()
-  const [start, setStart] = useState("")
-  const [end, setEnd] = useState("")
+  const today = businessDate.format()
+  const [start, setStart] = useState(today)
+  const [end, setEnd] = useState(() => anniversary(today))
+  const minEnd = start ? new Date(Date.parse(start) + 86_400_000).toISOString().slice(0, 10) : ""
   const [amount, setAmount] = useState("")
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
@@ -35,10 +48,11 @@ export default function CreatePolicy() {
     }
   }
   const cents = parseCents(amount)
-  const validTerm = start && end && end > start
+  const validTerm = start >= today && end > start
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (start < businessDate.format()) return setError("Start date must be today or later (New York time).")
     if (!validTerm) return setError("End date must be after the start date.")
     if (!cents) return setError("Use a positive dollar amount with up to two decimal places.")
     const form = new FormData(event.currentTarget)
@@ -146,12 +160,21 @@ export default function CreatePolicy() {
           </label>
           <div className="grid sm:grid-cols-2 gap-4">
             <label>
-              Start date
-              <input type="date" required value={start} onChange={(e) => setStart(e.target.value)} />
+              Start date (New York time)
+              <input
+                type="date"
+                required
+                min={today}
+                value={start}
+                onChange={(e) => {
+                  setStart(e.target.value)
+                  setEnd(anniversary(e.target.value))
+                }}
+              />
             </label>
             <label>
               End date (first day without coverage)
-              <input type="date" required value={end} onChange={(e) => setEnd(e.target.value)} />
+              <input type="date" required min={minEnd} value={end} onChange={(e) => setEnd(e.target.value)} />
             </label>
           </div>
           <label>
