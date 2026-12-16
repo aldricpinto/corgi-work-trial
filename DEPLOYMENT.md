@@ -1,6 +1,15 @@
 # Deploy and verify the sandbox demo
 
-**Status on December 15, 2026.** Configuration prepared only. No hosted instance has been created. Use this runbook after deployment approval. Neither the app nor these instructions submit the assignment.
+**[Public application](https://corgi-policy-admin-t4kh.onrender.com) · [Database health](https://corgi-policy-admin-t4kh.onrender.com/healthz) · [Hosted verification](evidence/hosted/README.md)**
+
+Deployed December 15, 2026 (New York). The free Render Python web service in Ohio runs revision `0c44c7f` from GitHub with automatic deploys off. Neon Free hosts PostgreSQL 17 in AWS Ohio. The live service was created through the Render API using the commands in [render.yaml](render.yaml). It is managed directly. Do not apply a duplicate Blueprint to the live service.
+
+- Stripe test destination — `https://corgi-policy-admin-t4kh.onrender.com/webhooks/stripe`
+- Intuit development redirect — `https://corgi-policy-admin-t4kh.onrender.com/integrations/quickbooks/callback`
+- Render Dashboard → corgi-policy-admin → Logs. Filter on the response’s X-Request-ID or event name. Avoid copying unfiltered provider logs.
+- Manual deployments rerun Alembic and the repeatable seeds. Restart preserves all financial records. The original release used the free standard build and no paid disk or worker.
+
+The steps below are for reproducing this environment from scratch.
 
 ## Free hosting
 
@@ -10,7 +19,7 @@
 
 1. Create a separate empty Neon Free database near the Render region. Copy its **direct PostgreSQL connection string** with TLS enabled into Render's secret environment settings as `DATABASE_URL`. Use the complete connection string from Neon. Never put it in Git, frontend variables or a recording.
 2. Connect GitHub to Render and select **New → Blueprint** for this repository on `main`. Review [render.yaml](render.yaml). Keep the repository root as the build context. One Python service builds the frontend and installs the locked backend. Start runs migrations and the repeatable seeds before binding Uvicorn to Render's port. No persistent disk or paid pre-deploy command is needed. Automatic deploys are off.
-3. Enter the server variables below. The webhook secret depends on the final URL. If the Blueprint requires a value before assigning a hostname, use the non-secret word `disabled` initially. The app rejects it. Do not run Checkout until it has been replaced. Save the exact assigned HTTPS origin as the demo URL.
+3. Enter the server variables below. The webhook secret depends on the final URL. For a fresh service, omit the signing secret until the public destination exists. Use direct creation if the Blueprint cannot leave this value unset. Checkout and webhook verification fail closed. Do not run Checkout until it has been replaced. Save the exact assigned HTTPS origin as the demo URL.
 4. Confirm `GET /healthz` responds with HTTP 200 and `{"status":"ok"}`. A failed migration prevents startup. Use the service logs to investigate. Never reset a populated database as a deployment fix.
 
 | Variable | Render configuration |
@@ -57,13 +66,13 @@ The startup seed creates **POL-001** and **DEBRIEF-001** once, unpaid. Their exi
 
 ## Public acceptance checklist
 
-Use a private browser window against the assigned HTTPS origin. Record sanitized references and the tested commit. These checks are outstanding.
+Use a private browser window against the assigned HTTPS origin. Record sanitized references and the tested commit. Check marks indicate completed hosted checks.
 
-- [ ] Confirm health, production assets, role selection, session persistence and Secure cookie settings. Confirm the holder cannot modify policies or see QuickBooks references.
-- [ ] Issue a fresh Sunrise policy for January 1, 2026 to January 1, 2027 exclusive. Pay $3,650 via real test Checkout. Check public signed webhook delivery, ledger and paid invoice.
-- [ ] Add and pay for Equipment as above. Preview July 8 and June 24. Confirm June 24 with a reason, preserving the $604.93 charge and payment. Confirm $627.95 revised and $23.02 due. Pay that adjustment.
-- [ ] Cancel effective October 1. Confirm $3,055.48 earned and $1,222.47 refunded. Match Stripe returns of $23.02, $604.93 and $594.52 to the original successful payments.
-- [ ] Match QuickBooks invoices and receipts of $4,277.95, credit memos and purchases of $1,222.47, zero customer balance and closed invoices. Compare the change in the customer's balance if other policies are open. Verify $3,055.48 net paid and zero due on the QA policy.
-- [ ] Check invalid dates and unsigned events fail safely. Replay a signed delivery and verify no extra postings. Search Render stdout using the `X-Request-ID` response value. Expect JSON events with route template, method, status, elapsed milliseconds, severity and safe stack frames. Confirm secrets and request contents are absent.
-- [ ] Restart the Render service. Reopen both roles and verify the same policies, ledger IDs, Stripe references, QuickBooks grant and totals. Confirm the next accounting request succeeds. Recheck the unpaid starting policy and the paid debrief example.
-- [ ] Verify the public links without a signed-in GitHub session. Update the submission sheet with the tested HTTPS URL and video link only after those checks.
+- [x] Confirm health, production assets, role selection, session persistence and Secure cookie settings. Confirm the holder cannot modify policies or see QuickBooks references.
+- [x] Issue a fresh Sunrise policy for January 1, 2026 to January 1, 2027 exclusive. Pay $3,650 via real test Checkout. Check public signed webhook delivery, ledger and paid invoice.
+- [x] Add and pay for Equipment as above. Preview July 8 and June 24. Confirm June 24 with a reason, preserving the $604.93 charge and payment. Confirm $627.95 revised and $23.02 due. Pay that adjustment.
+- [x] Cancel effective October 1. Confirm $3,055.48 earned and $1,222.47 refunded. Match Stripe returns of $23.02, $604.93 and $594.52 to the original successful payments.
+- [x] Match QuickBooks invoices and receipts of $4,277.95, credit memos and purchases of $1,222.47, zero customer balance and closed invoices. Compare the change in the customer's balance if other policies are open. Verify $3,055.48 net paid and zero due on the QA policy.
+- [x] Check invalid dates and unsigned events fail safely. Replay a signed delivery and verify no extra postings. Search Render stdout using the `X-Request-ID` response value. Expect JSON events with route template, method, status, elapsed milliseconds, severity and safe stack frames. Confirm secrets and request contents are absent.
+- [x] Restart the Render service. Reopen both roles and verify the same policies, ledger IDs, Stripe references, QuickBooks grant and totals. Confirm the next accounting request succeeds. Recheck the unpaid starting policy and the paid debrief example.
+- [x] Verify the public links without a signed-in GitHub session. The application URL is recorded in the submission sheet. Video recording remains separate.

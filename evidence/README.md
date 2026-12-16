@@ -1,6 +1,6 @@
 # Sandbox verification
 
-These runs used a local application, fictional customers, Stripe test mode and an Intuit development sandbox. No live funds moved. Transaction IDs are test references. The screenshots reflect the UI at each phase. Earlier screenshots may show features as upcoming.
+The [hosted verification](hosted/README.md) uses Render and Neon. The earlier runs below used a local app with fictional customers, Stripe test mode and an Intuit development sandbox. No live funds moved. Transaction IDs are test references. The screenshots reflect the UI at each phase. Earlier screenshots may show features as upcoming.
 
 | Evidence | What was checked |
 |---|---|
@@ -16,4 +16,4 @@ Provider evidence is separate from Pytest. The automated suite uses disposable l
 
 Stripe actually reported a late refund failure in Phase 7. The ledger reversal was verified. The same card rejected the retry. Successful recovery after a failed refund and network timeouts were tested with fixtures. **The late refund reversal and its subsequent resolution in QuickBooks remain unverified.**
 
-The public service, public webhook, hosted OAuth callback and hosted restart tests are pending. No screenshots represent a Render deployment.
+Only the hosted verification folder describes the public deployment.

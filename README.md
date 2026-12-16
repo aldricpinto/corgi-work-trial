@@ -6,11 +6,13 @@ A broker issues and changes commercial coverage. A policyholder pays through Str
 
 ## Reviewer guide
 
-**Deployment status.** The repository and evidence are available for public review. The web service has not been deployed. The integration results below used a locally hosted build and real sandbox APIs.
+**[Open the live sandbox demo](https://corgi-policy-admin-t4kh.onrender.com)** · [Health check](https://corgi-policy-admin-t4kh.onrender.com/healthz) · [Hosted verification](evidence/hosted/README.md)
+
+Render Free can take about a minute to wake up. The database is shared. Please use fictional information and Stripe test cards only.
 
 - Choose **Broker** to issue policies, add coverage, correct dates, cancel and check accounting. Choose **Switch role** → **Policyholder** to see Sunrise Coffee policies, pay the balance and inspect the statement. No password is required.
 - **POL-001** is the untouched starting example. Use a separate policy for a recorded walkthrough.
-- **DEBRIEF-001** on the prepared local database has two confirmed Stripe payments totaling $4,254.93. Open **Broker → DEBRIEF-001 → Equipment → Correct date**. Preview June 24, 2026 to see **+$23.02**. Close the panel to keep the original state. Confirmation appends an adjustment. A Git clone or new database does not contain these payments.
+- **DEBRIEF-001** on the hosted database was prepared with two confirmed Stripe payments totaling $4,254.93. Open **Broker → DEBRIEF-001 → Equipment → Correct date**. Preview June 24, 2026 to see **+$23.02**. Close the panel to keep the original state. Confirmation appends an adjustment. Use a separate policy for a full walkthrough. The prepared records are shared, so later changes will be visible to other reviewers.
 - [Fresh database instructions](DEPLOYMENT.md#prepare-the-reviewer-policies) explain how to prepare that state without inventing any payments.
 
 ## Architecture and financial rules
@@ -32,7 +34,7 @@ USD amounts are integer cents. Count actual calendar days including the start an
 ## Verification and limits
 
 - Local production build, 84 Pytest cases and migration checks passed. PostgreSQL tests use disposable schemas. Transport fixtures cover timeouts, rollback, stale previews, duplicates, OAuth callback validation, concurrent refresh and safe retries. A separate local two-start check exercised secure cookies, health and persistence under hosted settings.
-- [Actual provider evidence](evidence/README.md) includes three-way reconciliation, a late Stripe failure, a retry after a lost QuickBooks response, token renewal and both browser roles. Public HTTPS delivery, Render restarts, Neon persistence and the hosted OAuth callback remain unverified.
+- [Actual provider evidence](evidence/README.md) includes three-way reconciliation, a late Stripe failure, a retry after a lost QuickBooks response, token renewal and both browser roles. Hosted verification is recorded separately in the [deployment evidence](evidence/hosted/README.md).
 - The MVP assumes one base coverage and one optional endorsement, full-balance payments, USD, no fees or taxes and no post-cancellation edits. The open demo roles allow visitors to change shared fictional records. This is unsuitable for real customer data.
 - The **late Stripe refund reversal in QuickBooks** remains unverified. Stripe and the local ledger were tested for late failure. Before real use, verify the unapplied payment and later settlement in QuickBooks, add individual authentication, restrict access, automate reconciliation alerts and review account mappings.
 

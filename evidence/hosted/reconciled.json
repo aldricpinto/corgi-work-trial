@@ -1,0 +1,126 @@
+{
+  "debrief": {
+    "number": "DEBRIEF-001",
+    "net_cents": 425493,
+    "balance": 0,
+    "entries": [
+      {
+        "cents": 365000,
+        "type": "premium",
+        "sequence": 2,
+        "qbo": "Invoice 176"
+      },
+      {
+        "cents": -365000,
+        "type": "payment",
+        "sequence": 4,
+        "qbo": "Payment 177",
+        "stripe_suffix": "051p9kw5"
+      },
+      {
+        "cents": 60493,
+        "type": "endorsement",
+        "sequence": 5,
+        "qbo": "Invoice 178"
+      },
+      {
+        "cents": -60493,
+        "type": "payment",
+        "sequence": 6,
+        "qbo": "Payment 179",
+        "stripe_suffix": "0pjUpt1l"
+      }
+    ],
+    "quickbooks_cents": {
+      "Invoice": 425493,
+      "CreditMemo": 0,
+      "Purchase": 0,
+      "Payment": 425493
+    }
+  },
+  "qa": {
+    "number": "POL-6EF2F57A14EA",
+    "net_cents": 305548,
+    "balance": 0,
+    "entries": [
+      {
+        "cents": 365000,
+        "type": "premium",
+        "sequence": 3,
+        "qbo": "Invoice 180"
+      },
+      {
+        "cents": -365000,
+        "type": "payment",
+        "sequence": 7,
+        "qbo": "Payment 181",
+        "stripe_suffix": "1DvrUaTP"
+      },
+      {
+        "cents": 60493,
+        "type": "endorsement",
+        "sequence": 8,
+        "qbo": "Invoice 182"
+      },
+      {
+        "cents": -60493,
+        "type": "payment",
+        "sequence": 9,
+        "qbo": "Payment 183",
+        "stripe_suffix": "0whVJ5Zf"
+      },
+      {
+        "cents": 2302,
+        "type": "adjustment",
+        "sequence": 10,
+        "qbo": "Invoice 184"
+      },
+      {
+        "cents": -2302,
+        "type": "payment",
+        "sequence": 11,
+        "qbo": "Payment 185",
+        "stripe_suffix": "14TJpVAt"
+      },
+      {
+        "cents": -92000,
+        "type": "cancellation_credit",
+        "sequence": 12,
+        "qbo": "CreditMemo 186"
+      },
+      {
+        "cents": -30247,
+        "type": "cancellation_credit",
+        "sequence": 13,
+        "qbo": "CreditMemo 187"
+      },
+      {
+        "cents": 2302,
+        "type": "refund",
+        "sequence": 14,
+        "qbo": "Expense 188 \u00b7 Payment 189",
+        "stripe_suffix": "1bLMFp8f"
+      },
+      {
+        "cents": 60493,
+        "type": "refund",
+        "sequence": 15,
+        "qbo": "Expense 190 \u00b7 Payment 191",
+        "stripe_suffix": "0ST6oiwC"
+      },
+      {
+        "cents": 59452,
+        "type": "refund",
+        "sequence": 16,
+        "qbo": "Expense 192 \u00b7 Payment 193",
+        "stripe_suffix": "1ilFrL4W"
+      }
+    ],
+    "quickbooks_cents": {
+      "Invoice": 427795,
+      "CreditMemo": 122247,
+      "Purchase": 122247,
+      "Payment": 427795
+    }
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "level": "INFO",
+    "event": "stripe.webhook",
+    "kind": "checkout.session.completed",
+    "request_suffix": "72e80e4e"
+  },
+  {
+    "level": "INFO",
+    "event": "quickbooks.synced",
+    "entries": 11,
+    "retry": true,
+    "request_suffix": "6cbe1da0"
+  },
+  {
+    "level": "INFO",
+    "event": "quickbooks.synced",
+    "entries": 0,
+    "retry": false,
+    "request_suffix": "52db3d44"
+  },
+  {
+    "level": "INFO",
+    "event": "policy.issued",
+    "request_suffix": "4ada94a2"
+  },
+  {
+    "level": "INFO",
+    "event": "quickbooks.synced",
+    "entries": 1,
+    "retry": false,
+    "request_suffix": "4ada94a2"
+  },
+  {
+    "level": "INFO",
+    "event": "policy.cancelled",
+    "adjustment_cents": -365000,
+    "request_suffix": "21be478e"
+  },
+  {
+    "level": "INFO",
+    "event": "quickbooks.synced",
+    "entries": 1,
+    "retry": false,
+    "request_suffix": "21be478e"
+  }
+]

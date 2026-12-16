@@ -4,11 +4,13 @@
 
 | Item | Details |
 |---|---|
-| Public application | Pending deployment and HTTPS acceptance checks. The repository does not host a running backend. |
-| Demo access | Choose **Broker** to manage policies or **Policyholder** to view Sunrise Coffee and pay. Use **Switch role** to change views. No credentials required. |
+| Public application | [Open the public demo](https://corgi-policy-admin-t4kh.onrender.com). Allow about a minute for a cold start. |
+| Demo access | Choose **Broker** to manage policies or **Policyholder** to view Sunrise Coffee and pay. Use **Switch role** to change views. No credentials required. For the correction example, open DEBRIEF-001 and preview June 24, 2026. Close without saving to leave the starting state intact. |
 | Source | [GitHub repository](https://github.com/aldricpinto/corgi-work-trial) · [Decisions](https://github.com/aldricpinto/corgi-work-trial/blob/main/DECISIONS.md) |
 | Demo | Recording script below. Video URL pending recording. |
-| Sandbox evidence | [Stripe payments](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/stripe) · [Endorsements](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/endorsements) · [Refunds](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/refunds) · [QuickBooks reconciliation](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/quickbooks) · [Paid debrief policy](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/debrief) |
+| Sandbox evidence | [Hosted run](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/hosted) · [Stripe payments](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/stripe) · [Endorsements](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/endorsements) · [Refunds](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/refunds) · [QuickBooks reconciliation](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/quickbooks) · [Paid debrief policy](https://github.com/aldricpinto/corgi-work-trial/tree/main/evidence/debrief) |
+
+The [public QA reconciliation](https://github.com/aldricpinto/corgi-work-trial/blob/main/evidence/hosted/reconciled.json) shows the complete settled example on POL-6EF2F57A14EA. The live debrief policy remains separate.
 
 ## Demo recording script · 4 minutes 35 seconds
 
