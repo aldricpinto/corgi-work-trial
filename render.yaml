@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     autoDeployTrigger: "off"
-    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../backend && uv sync --frozen --no-dev
+    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../backend && python -m pip install uv==0.11.17 && python -m uv sync --frozen --no-dev
     startCommand: cd backend && .venv/bin/alembic upgrade head && .venv/bin/python seed.py --debrief && .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --no-access-log
     healthCheckPath: /healthz
     envVars:
