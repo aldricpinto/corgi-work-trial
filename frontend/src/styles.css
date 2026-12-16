@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+  --color-primary: #5145d9;
+  --color-primary-foreground: #fff;
+  --color-accent: #f4f4fa;
+  --color-accent-foreground: #191d32;
+  --color-background: #fff;
+  --color-foreground: #191d32;
+  --color-ring: #776ded;
+  --color-muted-foreground: #606a80;
+  --color-line: #e3e6ed;
+}
+@layer base {
+  * {
+    @apply border-line;
+  }
+  body {
+    @apply bg-[#f8f9fc] text-foreground text-sm antialiased;
+    font-feature-settings: "cv11", "tnum";
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-balance;
+  }
+  h1 {
+    @apply text-[27px] sm:text-[32px] leading-tight tracking-[-.04em];
+  }
+  h2 {
+    @apply text-[17px] tracking-[-.025em];
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-primary outline-offset-2;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  input:not([type="radio"]),
+  select {
+    @apply block w-full min-w-0 rounded-lg border border-[#d8dce6] bg-white px-3 h-10 text-sm font-normal shadow-xs outline-none focus:border-primary focus:ring-3 focus:ring-indigo-100;
+  }
+  label {
+    @apply grid gap-2 text-[13px] font-medium min-w-0;
+  }
+  th,
+  td {
+    @apply px-5 py-4 first:pl-6 last:pr-6;
+  }
+  th {
+    @apply bg-[#f9fafc] text-xs font-medium text-muted-foreground py-3;
+  }
+  tr {
+    @apply border-t;
+  }
+  table {
+    @apply w-full text-left;
+  }
+  @media (max-width: 640px) {
+    th,
+    td {
+      @apply px-2 text-xs first:pl-4 last:pr-4;
+    }
+    input:not([type="radio"]),
+    select {
+      font-size: 16px;
+    }
+  }
+}
+@layer components {
+  .wrap {
+    @apply w-full max-w-[1184px] mx-auto px-4 sm:px-8;
+  }
+  .panel {
+    @apply bg-white rounded-xl border shadow-[0_2px_4px_rgba(24,33,58,.025)];
+  }
+  .panel-head {
+    @apply flex items-center justify-between gap-3 px-4 sm:px-6 py-5;
+  }
+  .muted {
+    @apply text-muted-foreground;
+  }
+  .link {
+    @apply inline-flex items-center gap-1.5 font-medium text-primary hover:underline text-[13px];
+  }
+  .tag {
+    @apply inline-flex items-center gap-1.5 text-xs rounded-md font-medium px-2 py-1 bg-slate-100 text-slate-600;
+  }
+  .row-link {
+    @apply relative cursor-pointer hover:bg-[#f8f8ff] focus-within:bg-indigo-50;
+  }
+  .row-link :is(button, a)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .icon-box {
+    @apply inline-flex items-center justify-center size-9 rounded-lg bg-indigo-50 text-primary shrink-0;
+  }
+  .eyebrow {
+    @apply text-[11px] uppercase font-semibold tracking-[.1em] text-muted-foreground;
+  }
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}

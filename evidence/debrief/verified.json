@@ -1,0 +1,31 @@
+{
+  "environment": "local PostgreSQL with Stripe and QuickBooks sandboxes",
+  "policy": "DEBRIEF-001",
+  "entries": [
+    {
+      "type": "premium",
+      "cents": 365000,
+      "quickbooks": "Invoice 172"
+    },
+    {
+      "type": "payment",
+      "cents": -365000,
+      "quickbooks": "Payment 173",
+      "stripe_status": "succeeded",
+      "intent_suffix": "195xMYmR"
+    },
+    {
+      "type": "endorsement",
+      "cents": 60493,
+      "quickbooks": "Invoice 174"
+    },
+    {
+      "type": "payment",
+      "cents": -60493,
+      "quickbooks": "Payment 175",
+      "stripe_status": "succeeded",
+      "intent_suffix": "1SnexAMo"
+    }
+  ],
+  "balance_cents": 0
+}

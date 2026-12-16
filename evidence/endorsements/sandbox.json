@@ -1,0 +1,87 @@
+{
+  "policy": "QA-c85ca11c",
+  "stripe_api_readback": [
+    {
+      "session_suffix": "D6E8dxuE",
+      "intent_suffix": "1XzpDuBF",
+      "livemode": false,
+      "currency": "usd",
+      "amount_received_cents": 365000,
+      "payment_status": "paid"
+    },
+    {
+      "session_suffix": "x3bTfxBo",
+      "intent_suffix": "1ncutz4P",
+      "livemode": false,
+      "currency": "usd",
+      "amount_received_cents": 60493,
+      "payment_status": "paid"
+    }
+  ],
+  "original_four_entries_unchanged": true,
+  "ledger": [
+    {
+      "posted_sequence": 2,
+      "description": "Policy issued",
+      "amount_cents": 365000,
+      "running_balance_cents": 365000
+    },
+    {
+      "posted_sequence": 3,
+      "description": "Payment received",
+      "amount_cents": -365000,
+      "running_balance_cents": 0
+    },
+    {
+      "posted_sequence": 4,
+      "description": "Equipment coverage added",
+      "amount_cents": 60493,
+      "running_balance_cents": 60493
+    },
+    {
+      "posted_sequence": 5,
+      "description": "Payment received",
+      "amount_cents": -60493,
+      "running_balance_cents": 0
+    },
+    {
+      "posted_sequence": 6,
+      "description": "Equipment coverage \u00b7 Date correction",
+      "amount_cents": 2302,
+      "running_balance_cents": 2302
+    }
+  ],
+  "correction": {
+    "previous": {
+      "term_end": "2027-01-01",
+      "term_days": 365,
+      "term_start": "2026-01-01",
+      "amount_cents": 60493,
+      "covered_days": 184,
+      "effective_date": "2026-07-01",
+      "full_term_cents": 120000,
+      "cancellation_date": null
+    },
+    "rounding": "half_up",
+    "term_end": "2027-01-01",
+    "term_days": 365,
+    "term_start": "2026-01-01",
+    "amount_cents": 62795,
+    "covered_days": 191,
+    "effective_date": "2026-06-24",
+    "full_term_cents": 120000,
+    "adjustment_cents": 2302,
+    "cancellation_date": null,
+    "original_sequence": 4,
+    "balance_after_cents": 2302,
+    "balance_before_cents": 0
+  },
+  "balance_due_cents": 2302,
+  "separate_pending_checkout_test": {
+    "policy": "POL-FD6ADF31EBBE",
+    "session_suffix": "UmfW2CEe",
+    "after_preview": "open",
+    "after_confirmation": "expired",
+    "balance_cents": 60993
+  }
+}

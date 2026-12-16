@@ -1,0 +1,304 @@
+{
+  "full": {
+    "policy": "QA-17a7c214",
+    "status": "cancelled",
+    "net_premium": 305548,
+    "net_paid": 305548,
+    "balance": 0,
+    "entries": [
+      [
+        "premium",
+        365000,
+        365000
+      ],
+      [
+        "payment",
+        -365000,
+        0
+      ],
+      [
+        "endorsement",
+        60493,
+        60493
+      ],
+      [
+        "payment",
+        -60493,
+        0
+      ],
+      [
+        "adjustment",
+        2302,
+        2302
+      ],
+      [
+        "payment",
+        -2302,
+        0
+      ],
+      [
+        "cancellation_credit",
+        -92000,
+        -92000
+      ],
+      [
+        "cancellation_credit",
+        -30247,
+        -122247
+      ],
+      [
+        "refund",
+        2302,
+        -119945
+      ],
+      [
+        "refund",
+        60493,
+        -59452
+      ],
+      [
+        "refund",
+        59452,
+        0
+      ]
+    ],
+    "refunds": [
+      {
+        "status": "succeeded",
+        "amount": 2302,
+        "reference": "1pEkfCVX",
+        "is_retry": false,
+        "failure": null
+      },
+      {
+        "status": "succeeded",
+        "amount": 60493,
+        "reference": "1XninFqd",
+        "is_retry": false,
+        "failure": null
+      },
+      {
+        "status": "succeeded",
+        "amount": 59452,
+        "reference": "1wsMjYXw",
+        "is_retry": false,
+        "failure": null
+      }
+    ]
+  },
+  "owed": {
+    "policy": "QA-217a1779",
+    "status": "cancelled",
+    "net_premium": 305548,
+    "net_paid": 305548,
+    "balance": 0,
+    "entries": [
+      [
+        "premium",
+        365000,
+        365000
+      ],
+      [
+        "payment",
+        -365000,
+        0
+      ],
+      [
+        "endorsement",
+        60493,
+        60493
+      ],
+      [
+        "payment",
+        -60493,
+        0
+      ],
+      [
+        "adjustment",
+        2302,
+        2302
+      ],
+      [
+        "cancellation_credit",
+        -92000,
+        -89698
+      ],
+      [
+        "cancellation_credit",
+        -30247,
+        -119945
+      ],
+      [
+        "refund",
+        60493,
+        -59452
+      ],
+      [
+        "refund",
+        59452,
+        0
+      ]
+    ],
+    "refunds": [
+      {
+        "status": "succeeded",
+        "amount": 60493,
+        "reference": "08RbgBPi",
+        "is_retry": false,
+        "failure": null
+      },
+      {
+        "status": "succeeded",
+        "amount": 59452,
+        "reference": "07PDhBos",
+        "is_retry": false,
+        "failure": null
+      }
+    ]
+  },
+  "none": {
+    "policy": "QA-3e3b0d6a",
+    "status": "cancelled",
+    "net_premium": 273000,
+    "net_paid": 0,
+    "balance": 273000,
+    "entries": [
+      [
+        "premium",
+        365000,
+        365000
+      ],
+      [
+        "cancellation_credit",
+        -92000,
+        273000
+      ]
+    ],
+    "refunds": []
+  },
+  "negative": {
+    "policy": "QA-4cd8b3e2",
+    "status": "active",
+    "net_premium": 423192,
+    "net_paid": 423192,
+    "balance": 0,
+    "entries": [
+      [
+        "premium",
+        365000,
+        365000
+      ],
+      [
+        "payment",
+        -365000,
+        0
+      ],
+      [
+        "endorsement",
+        60493,
+        60493
+      ],
+      [
+        "payment",
+        -60493,
+        0
+      ],
+      [
+        "adjustment",
+        -2301,
+        -2301
+      ],
+      [
+        "refund",
+        2301,
+        0
+      ]
+    ],
+    "refunds": [
+      {
+        "status": "succeeded",
+        "amount": 2301,
+        "reference": "1VOmhRgZ",
+        "is_retry": false,
+        "failure": null
+      }
+    ]
+  },
+  "fail": {
+    "policy": "QA-c147e679",
+    "status": "cancelled",
+    "net_premium": 0,
+    "net_paid": 1000,
+    "balance": -1000,
+    "entries": [
+      [
+        "premium",
+        1000,
+        1000
+      ],
+      [
+        "payment",
+        -1000,
+        0
+      ],
+      [
+        "endorsement",
+        1000,
+        1000
+      ],
+      [
+        "payment",
+        -1000,
+        0
+      ],
+      [
+        "cancellation_credit",
+        -1000,
+        -1000
+      ],
+      [
+        "cancellation_credit",
+        -1000,
+        -2000
+      ],
+      [
+        "refund",
+        1000,
+        -1000
+      ],
+      [
+        "refund",
+        1000,
+        0
+      ],
+      [
+        "refund_reversal",
+        -1000,
+        -1000
+      ]
+    ],
+    "refunds": [
+      {
+        "status": "failed",
+        "amount": 1000,
+        "reference": null,
+        "is_retry": true,
+        "failure": "Stripe rejected this refund request"
+      },
+      {
+        "status": "succeeded",
+        "amount": 1000,
+        "reference": "1sWZxBPS",
+        "is_retry": false,
+        "failure": null
+      },
+      {
+        "status": "failed",
+        "amount": 1000,
+        "reference": "1OXfgQ9j",
+        "is_retry": false,
+        "failure": "expired_or_canceled_card"
+      }
+    ]
+  }
+}

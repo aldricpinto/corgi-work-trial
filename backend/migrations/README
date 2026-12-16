@@ -1,0 +1,3 @@
+Run Alembic commands from backend/. Set DATABASE_URL only for the target
+deployment. Without it, the app uses the local Compose database. Never edit
+applied migrations. Create a new revision and check it with alembic check.

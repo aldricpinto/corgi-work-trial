@@ -1,0 +1,52 @@
+{
+  "policy": "QA-ea860ca0",
+  "stripe_sessions": [
+    {
+      "livemode": false,
+      "currency": "usd",
+      "status": "complete",
+      "payment_status": "paid",
+      "amount_total": 1234,
+      "created": 1797366139,
+      "session_suffix": "2QolWajQ",
+      "app_status": "succeeded",
+      "intent_suffix": "0214Hfas",
+      "amount_received": 1234,
+      "charges": [
+        {
+          "suffix": "0xsYoVCh",
+          "status": "succeeded",
+          "amount": 1234,
+          "failure_code": null
+        },
+        {
+          "suffix": "0TA9nonk",
+          "status": "failed",
+          "amount": 1234,
+          "failure_code": "card_declined"
+        }
+      ]
+    },
+    {
+      "livemode": false,
+      "currency": "usd",
+      "status": "expired",
+      "payment_status": "unpaid",
+      "amount_total": 1234,
+      "created": 1797366055,
+      "session_suffix": "NXwEYv2j",
+      "app_status": "cancelled"
+    }
+  ],
+  "ledger_after_replay_cents": [
+    1234,
+    -1234
+  ],
+  "balance_cents": 0,
+  "separate_expiry_check": {
+    "policy": "POL-DD890BE7DA7F",
+    "session_suffix": "upLs3VWP",
+    "app_status": "expired",
+    "balance_cents": 1234
+  }
+}

@@ -1,0 +1,19 @@
+# Sandbox verification
+
+These runs used a local application, fictional customers, Stripe test mode and an Intuit development sandbox. No live funds moved. Transaction IDs are test references. The screenshots reflect the UI at each phase. Earlier screenshots may show features as upcoming.
+
+| Evidence | What was checked |
+|---|---|
+| [Stripe Checkout](stripe/README.md) | Decline, successful retry, cancelled and expired sessions, signed event replay |
+| [Endorsement and correction](endorsements/README.md) | Two confirmed payments, read-only previews and $23.02 adjustment visible in both portals |
+| [Cancellation and refunds](refunds/README.md) | Paid, unpaid and negative corrections, split refunds and a late failure |
+| [Three-way accounting](quickbooks/README.md) | Verified $3,055.48 retained and zero balance, including a deliberately lost response and duplicate prevention |
+| [Debrief starting state](debrief/README.md) | Two confirmed test payments and four QuickBooks transactions, no correction posted |
+
+## Test boundaries
+
+Provider evidence is separate from Pytest. The automated suite uses disposable local PostgreSQL schemas, stubbed provider transports and locally signed event fixtures. It covers rollback, stale previews, concurrency, delayed responses, OAuth token rotation, callback state checks, permission denial and log redaction.
+
+Stripe actually reported a late refund failure in Phase 7. The ledger reversal was verified. The same card rejected the retry. Successful recovery after a failed refund and network timeouts were tested with fixtures. **The late refund reversal and its subsequent resolution in QuickBooks remain unverified.**
+
+The public service, public webhook, hosted OAuth callback and hosted restart tests are pending. No screenshots represent a Render deployment.

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" fill="none" stroke="#227870" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="plant"><path d="M-7-15h14L5 0H-5z" fill="white"/><path d="M0-15q-14-4-11-17 8 2 11 12-4-12 2-19 6 5 2 18 3-8 10-9 0 11-14 15" fill="#94d6ca"/></g>
+    <g id="stripe"><path d="M0 0h12l2 19q-7 11-15 0Z" fill="#a0dbd0"/></g>
+  </defs>
+  <path stroke="#9bd3cc" d="M27 45h30M39 39h22m132-8h25m-9-6h13M14 126h232M37 134h24m122 0h36"/>
+  <path d="M66 126V39h128v87" fill="white"/>
+  <path d="M61 32h138v8H61zM66 45h128" fill="#b4e6dc"/>
+  <path d="M78 77h62v35H78zM150 78h30v48h-30z" fill="#e6f6f2"/>
+  <path d="M109 77v35m48-28h16v21h-16zM156 114v-3M75 112h68v5H75z" fill="white"/>
+  <path stroke="#8bcfc2" d="M87 94l8-8m-4 14 9-9m17 6 9-9"/>
+  <path d="M65 50h130l6 19q-7 11-14 0-7 11-14 0-7 11-14 0-7 11-14 0-7 11-14 0-7 11-14 0-7 11-14 0-7 11-14 0-7 11-14 0-7 11-16 0Z" fill="white"/>
+  <path d="M65 50h13l-3 19q-7 11-16 0Z" fill="#a0dbd0"/>
+  <use href="#stripe" x="90" y="50"/><use href="#stripe" x="118" y="50"/><use href="#stripe" x="146" y="50"/><use href="#stripe" x="174" y="50"/>
+  <path d="M59 69h142M194 45h22v15m-13-6v6"/>
+  <path d="M199 58h21v17h-21z" fill="white"/>
+  <path d="M204 63h8v4q-4 6-8 0zm8 1h3q1 4-3 4" fill="#a0dbd0"/>
+  <use href="#plant" x="49" y="126"/><use href="#plant" x="207" y="126"/>
+  <path d="M28 126h202"/>
+</svg>

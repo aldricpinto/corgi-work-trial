@@ -1,0 +1,98 @@
+[
+  {
+    "case": "full",
+    "refund_suffix": "1wsMjYXw",
+    "payment_suffix": "1pRp820O",
+    "currency": "usd",
+    "cents": 59452,
+    "status": "succeeded",
+    "reason": null,
+    "charge_cents": 365000,
+    "amount_refunded": 59452,
+    "created": 1797367651
+  },
+  {
+    "case": "full",
+    "refund_suffix": "1XninFqd",
+    "payment_suffix": "1EY7iE6w",
+    "currency": "usd",
+    "cents": 60493,
+    "status": "succeeded",
+    "reason": null,
+    "charge_cents": 60493,
+    "amount_refunded": 60493,
+    "created": 1797367649
+  },
+  {
+    "case": "full",
+    "refund_suffix": "1pEkfCVX",
+    "payment_suffix": "1eGHyQGp",
+    "currency": "usd",
+    "cents": 2302,
+    "status": "succeeded",
+    "reason": null,
+    "charge_cents": 2302,
+    "amount_refunded": 2302,
+    "created": 1797367648
+  },
+  {
+    "case": "owed",
+    "refund_suffix": "07PDhBos",
+    "payment_suffix": "0l8m3be0",
+    "currency": "usd",
+    "cents": 59452,
+    "status": "succeeded",
+    "reason": null,
+    "charge_cents": 365000,
+    "amount_refunded": 59452,
+    "created": 1797367592
+  },
+  {
+    "case": "owed",
+    "refund_suffix": "08RbgBPi",
+    "payment_suffix": "0Z829vyW",
+    "currency": "usd",
+    "cents": 60493,
+    "status": "succeeded",
+    "reason": null,
+    "charge_cents": 60493,
+    "amount_refunded": 60493,
+    "created": 1797367591
+  },
+  {
+    "case": "negative",
+    "refund_suffix": "1VOmhRgZ",
+    "payment_suffix": "1JzEekuA",
+    "currency": "usd",
+    "cents": 2301,
+    "status": "succeeded",
+    "reason": null,
+    "charge_cents": 60493,
+    "amount_refunded": 2301,
+    "created": 1797367590
+  },
+  {
+    "case": "fail",
+    "refund_suffix": "1sWZxBPS",
+    "payment_suffix": "1m75w4pF",
+    "currency": "usd",
+    "cents": 1000,
+    "status": "succeeded",
+    "reason": null,
+    "charge_cents": 1000,
+    "amount_refunded": 1000,
+    "created": 1797367521
+  },
+  {
+    "case": "fail",
+    "refund_suffix": "1OXfgQ9j",
+    "payment_suffix": "17SCYVVQ",
+    "currency": "usd",
+    "cents": 1000,
+    "status": "failed",
+    "reason": "expired_or_canceled_card",
+    "charge_cents": 1000,
+    "amount_refunded": 0,
+    "created": 1797367520
+  }
+]

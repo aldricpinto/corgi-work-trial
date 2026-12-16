@@ -1,0 +1,28 @@
+{
+  "policy": "POL-086054A92EF7",
+  "customer_ref": "60",
+  "before_cancel_cents": 423192,
+  "after_cancel_cents": 0,
+  "entries": [
+    {
+      "amount_cents": 365000,
+      "reference": "Invoice 164"
+    },
+    {
+      "amount_cents": 60493,
+      "reference": "Invoice 165"
+    },
+    {
+      "amount_cents": -2301,
+      "reference": "CreditMemo 166 \u00b7 Payment 167"
+    },
+    {
+      "amount_cents": -365000,
+      "reference": "CreditMemo 168 \u00b7 Payment 169"
+    },
+    {
+      "amount_cents": -58192,
+      "reference": "CreditMemo 170 \u00b7 Payment 171"
+    }
+  ]
+}

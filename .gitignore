@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.DS_Store
+*.log
+*.pem
+*.key
+*.p12
+*.pyc
+.coverage
