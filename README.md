@@ -1,4 +1,4 @@
-# Track 1 · Commercial policy administration
+# Track 1 · Policy administration
 
 [Open the live application](https://corgi-policy-admin-t4kh.onrender.com) · [Health check](https://corgi-policy-admin-t4kh.onrender.com/healthz)
 
