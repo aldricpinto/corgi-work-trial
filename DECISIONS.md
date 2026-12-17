@@ -43,3 +43,7 @@ I chose Render Free and Neon Free to keep costs down and preserve records across
 ### Policy effective dates
 
 I restricted new policies to current or future start dates to prevent accidental backdating. The existing policies starting January 1, 2026, were intentionally created using historical dates to test and demonstrate the retroactive correction scenario. Retroactive coverage corrections remain supported.
+
+### Multiple coverages
+
+I removed the initial one-endorsement limit because each coverage already has independent pricing and financial records. I reject duplicate names within a policy, ignoring case and surrounding whitespace, so brokers can tell which coverage they’re correcting.

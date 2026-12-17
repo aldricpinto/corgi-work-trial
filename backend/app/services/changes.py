@@ -58,9 +58,11 @@ def change(db: Session, policy_id: UUID, data: Endorsement | Correction, *,
 
     try:
         if isinstance(data, Endorsement):
-            if any(e.entry_type == "endorsement" for e in entries):
-                raise HTTPException(409, "This policy already has additional coverage.")
             name = data.coverage_name
+            # Confirmation holds the policy lock, so concurrent additions see prior commits.
+            names = db.scalars(select(Coverage.name).where(Coverage.policy_id == policy_id))
+            if any(existing.strip().casefold() == name.casefold() for existing in names):
+                raise HTTPException(409, "This policy already has coverage with that name. Choose another name.")
             revised = premium(*term, data.effective_date, data.full_term_premium_cents)
             delta = revised.amount_cents
             if not delta:

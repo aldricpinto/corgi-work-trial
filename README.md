@@ -62,8 +62,8 @@ Open the [local portal](http://127.0.0.1:8000/). Local seeds start unpaid. See [
 
 ## Verification and limits
 
-- All 86 backend tests and the production build passed locally. Automated tests use provider fixtures.
+- All 91 backend tests and the production build passed locally. Automated tests use provider fixtures.
 - The [hosted sandbox run](evidence/hosted/README.md) reconciled $3,055.48 retained and zero due across PostgreSQL, [Stripe](evidence/refunds/README.md) and [QuickBooks](evidence/quickbooks/README.md). See [all evidence](evidence/README.md).
 - The shared demo can take a minute to wake. Use fictional data and test cards only.
-- Each policy supports one endorsement, full-balance USD payments, no fees or taxes and no edits after cancellation.
+- Each policy can have multiple coverages with distinct names. Payments cover the full USD balance. No taxes, fees or edits after cancellation.
 - A late Stripe refund failure was verified in the ledger. Its reversal in QuickBooks remains unverified.

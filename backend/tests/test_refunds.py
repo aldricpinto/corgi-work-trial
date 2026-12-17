@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.integrations import stripe as gateway
 from app.models import LedgerEntry, PaymentOperation
-from tests.test_changes import ADD, FIX, confirm, correction, counts, policy, preview
+from tests.test_changes import ADD, CYBER, FIX, confirm, correction, counts, policy, preview
 from tests.test_payments import SECRET, deliver
 
 CANCEL = {"effective_date": "2026-10-01", "reason": "Business closed"}
@@ -224,3 +224,30 @@ def test_failed_credit_partly_used_before_retry(client, policy, database, provid
     retry = client.post("/payments/" + first["metadata"]["operation_id"] + "/retry-refund").json()
     assert retry["amount_cents"] == -price["balance_after_cents"] < first["amount"]
     assert client.get(policy).json()["balance_cents"] == 0
+
+
+@pytest.mark.parametrize("paid,refunds,due", [
+    ("full", [2302, 84893, 53452], 0),
+    ("unpaid correction", [84893, 53452], 0),
+    ("none", [], 311548),
+])
+def test_multiple_coverage_settlement(client, policy, database, provider, paid, refunds, due):
+    if paid != "none":
+        pay(database, policy, 365000)
+    for coverage in (ADD, CYBER):
+        confirm(client, policy + "/endorsements", coverage)
+    if paid != "none":
+        pay(database, policy, 84893)
+    confirm(client, correction(client, policy), FIX)
+    if paid == "full":
+        pay(database, policy, 2302)
+
+    path = policy + "/cancellations"
+    early = preview(client, path, CANCEL | {"effective_date": "2026-08-01"})["calculation"]
+    assert early["coverages"][2]["unearned_cents"] == 24400
+    calc = confirm(client, path, CANCEL)
+    assert [c["covered_days"] for c in calc["coverages"]] == [273, 99, 30]
+    assert (calc["earned_cents"], calc["unearned_cents"]) == (311548, 140647)
+    assert calc["refund_cents"] == sum(refunds)
+    assert [r["amount"] for r in provider.values()] == refunds
+    assert client.get(policy).json()["balance_cents"] == due

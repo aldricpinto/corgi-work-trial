@@ -194,3 +194,50 @@ def test_zero_cent_correction_still_records_new_date(client, policy):
     assert client.get(policy).json()["balance_cents"] == 365_001
     assert client.get(policy + "/history").json()[-1]["effective_date"] == FIX["effective_date"]
     assert client.get(policy + "/statement").json()["entries"][-1]["amount_cents"] == 0
+
+
+CYBER = {"coverage_name": "Cyber liability", "effective_date": "2026-09-01", "full_term_premium_cents": 73000}
+
+
+def test_multiple_coverages_reprice_independently(client, policy):
+    add = policy + "/endorsements"
+    confirm(client, add, ADD)
+    for name in ("General liability", "  EQUIPMENT  ", "equipment"):
+        response = client.post(add + "?preview=true", json=CYBER | {"coverage_name": name})
+        assert response.status_code == 409 and "name" in response.json()["detail"]
+    equipment = correction(client, policy)
+    stale = preview(client, equipment, FIX)
+    assert confirm(client, add, CYBER)["amount_cents"] == 24400
+    assert client.post(equipment, json=FIX | {"preview_token": stale["preview_token"]}).status_code == 409
+    original = client.get(policy).json()
+    base, _, cyber = original["coverages"]
+    assert original["net_premium_cents"] == 449893
+    assert confirm(client, equipment, FIX)["adjustment_cents"] == 2302
+    revised = client.get(policy).json()
+    assert revised["net_premium_cents"] == 452195
+    assert revised["coverages"][::2] == [base, cyber]
+    cyber_path = f"/coverages/{cyber['id']}/corrections"
+    for path, day, delta in [(cyber_path, "2026-09-08", -1400), (equipment, "2026-07-01", -2302),
+                             (cyber_path, "2026-09-01", 1400)]:
+        assert confirm(client, path, FIX | {"effective_date": day})["adjustment_cents"] == delta
+    assert client.get(policy).json() == original
+    entries = client.get(policy + "/statement").json()["entries"]
+    assert [e["original_entry_id"] for e in entries[3:]] == [entries[1]["id"], entries[2]["id"]] * 2
+
+
+def test_concurrent_duplicate_names(client, policy):
+    path = policy + "/endorsements"
+    confirm(client, path, ADD)
+    def submit(data):
+        with TestClient(app) as browser:
+            browser.post("/session", json={"role": "broker"})
+            return browser.post(path, json=data).status_code
+
+    requests = []
+    for name in ("Cyber liability", "  CYBER LIABILITY "):
+        data = CYBER | {"coverage_name": name}
+        requests.append(data | {"preview_token": preview(client, path, data)["preview_token"]})
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(submit, requests)) == [200, 409]
+    assert len(client.get(policy).json()["coverages"]) == 3
+    assert len(client.get(policy + "/statement").json()["entries"]) == 3

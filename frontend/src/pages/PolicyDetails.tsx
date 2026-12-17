@@ -33,7 +33,7 @@ function Coverages({
     <section className="panel overflow-hidden">
       <div className="panel-head">
         <h2>Coverages</h2>
-        {edit && policy.coverages.length === 1 && (
+        {edit && (
           <Button size="sm" onClick={() => edit("new")}>
             <Plus />
             Add coverage

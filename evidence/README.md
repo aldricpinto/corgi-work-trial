@@ -7,6 +7,7 @@ The [hosted verification](hosted/README.md) uses Render and Neon. The earlier ru
 | [Stripe Checkout](stripe/README.md) | Decline, successful retry, cancelled and expired sessions, signed event replay |
 | [Endorsement and correction](endorsements/README.md) | Two confirmed payments, read-only previews and $23.02 adjustment visible in both portals |
 | [Cancellation and refunds](refunds/README.md) | Paid, unpaid and negative corrections, split refunds and a late failure |
+| [Multiple coverages](quickbooks/multiple-coverages.json) | Local 2027 policy, real sandbox payments and refunds. Equipment and Cyber liability paid together, Equipment corrected by $23.02. All three systems matched $3,115.48 retained and zero due. |
 | [Three-way accounting](quickbooks/README.md) | Verified $3,055.48 retained and zero balance, including a deliberately lost response and duplicate prevention |
 | [Debrief starting state](debrief/README.md) | Two confirmed test payments and four QuickBooks transactions, no correction posted |
 

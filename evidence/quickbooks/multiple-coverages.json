@@ -1,0 +1,311 @@
+{
+  "policy": "POL-770B7AD78D6D",
+  "customer_ref": "64",
+  "usd_cents": {
+    "Invoice": 452195,
+    "CreditMemo": 140647,
+    "Payment": 452195,
+    "Purchase": 140647
+  },
+  "postgres_net_premium_cents": 311548,
+  "stripe_retained_cents": 311548,
+  "quickbooks_balance_cents": 0,
+  "postgres_balance_cents": 0,
+  "entries": [
+    {
+      "sequence": 1,
+      "type": "premium",
+      "amount_cents": 365000,
+      "quickbooks": [
+        {
+          "entity": "Invoice",
+          "id": "211",
+          "total_cents": 365000,
+          "Balance": 0
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "type": "payment",
+      "amount_cents": -365000,
+      "quickbooks": [
+        {
+          "entity": "Payment",
+          "id": "212",
+          "total_cents": 365000,
+          "UnappliedAmt": 0,
+          "applied": [
+            {
+              "type": "Invoice",
+              "id": "211",
+              "amount_cents": 365000
+            }
+          ]
+        }
+      ],
+      "stripe": {
+        "reference": "…1VVIb8vL",
+        "intent": "…1VVIb8vL",
+        "status": "succeeded",
+        "amount_cents": 365000
+      }
+    },
+    {
+      "sequence": 3,
+      "type": "endorsement",
+      "amount_cents": 60493,
+      "quickbooks": [
+        {
+          "entity": "Invoice",
+          "id": "213",
+          "total_cents": 60493,
+          "Balance": 0
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "type": "endorsement",
+      "amount_cents": 24400,
+      "quickbooks": [
+        {
+          "entity": "Invoice",
+          "id": "214",
+          "total_cents": 24400,
+          "Balance": 0
+        }
+      ]
+    },
+    {
+      "sequence": 5,
+      "type": "payment",
+      "amount_cents": -84893,
+      "quickbooks": [
+        {
+          "entity": "Payment",
+          "id": "215",
+          "total_cents": 84893,
+          "UnappliedAmt": 0,
+          "applied": [
+            {
+              "type": "Invoice",
+              "id": "213",
+              "amount_cents": 60493
+            },
+            {
+              "type": "Invoice",
+              "id": "214",
+              "amount_cents": 24400
+            }
+          ]
+        }
+      ],
+      "stripe": {
+        "reference": "…03BF7XXV",
+        "intent": "…03BF7XXV",
+        "status": "succeeded",
+        "amount_cents": 84893
+      }
+    },
+    {
+      "sequence": 6,
+      "type": "adjustment",
+      "amount_cents": 2302,
+      "quickbooks": [
+        {
+          "entity": "Invoice",
+          "id": "216",
+          "total_cents": 2302,
+          "Balance": 0
+        }
+      ]
+    },
+    {
+      "sequence": 7,
+      "type": "payment",
+      "amount_cents": -2302,
+      "quickbooks": [
+        {
+          "entity": "Payment",
+          "id": "217",
+          "total_cents": 2302,
+          "UnappliedAmt": 0,
+          "applied": [
+            {
+              "type": "Invoice",
+              "id": "216",
+              "amount_cents": 2302
+            }
+          ]
+        }
+      ],
+      "stripe": {
+        "reference": "…1ufq2dXU",
+        "intent": "…1ufq2dXU",
+        "status": "succeeded",
+        "amount_cents": 2302
+      }
+    },
+    {
+      "sequence": 8,
+      "type": "cancellation_credit",
+      "amount_cents": -92000,
+      "quickbooks": [
+        {
+          "entity": "CreditMemo",
+          "id": "218",
+          "total_cents": 92000,
+          "Balance": 0,
+          "RemainingCredit": 0
+        }
+      ]
+    },
+    {
+      "sequence": 9,
+      "type": "cancellation_credit",
+      "amount_cents": -30247,
+      "quickbooks": [
+        {
+          "entity": "CreditMemo",
+          "id": "219",
+          "total_cents": 30247,
+          "Balance": 0,
+          "RemainingCredit": 0
+        }
+      ]
+    },
+    {
+      "sequence": 10,
+      "type": "cancellation_credit",
+      "amount_cents": -18400,
+      "quickbooks": [
+        {
+          "entity": "CreditMemo",
+          "id": "220",
+          "total_cents": 18400,
+          "Balance": 0,
+          "RemainingCredit": 0
+        }
+      ]
+    },
+    {
+      "sequence": 11,
+      "type": "refund",
+      "amount_cents": 2302,
+      "quickbooks": [
+        {
+          "entity": "Purchase",
+          "id": "221",
+          "total_cents": 2302
+        },
+        {
+          "entity": "Payment",
+          "id": "222",
+          "total_cents": 0,
+          "UnappliedAmt": 0,
+          "applied": [
+            {
+              "type": "Expense",
+              "id": "221",
+              "amount_cents": 2302
+            },
+            {
+              "type": "CreditMemo",
+              "id": "218",
+              "amount_cents": 2302
+            }
+          ]
+        }
+      ],
+      "stripe": {
+        "reference": "…1toR8kPD",
+        "intent": "…1ufq2dXU",
+        "status": "succeeded",
+        "amount_cents": 2302
+      }
+    },
+    {
+      "sequence": 12,
+      "type": "refund",
+      "amount_cents": 84893,
+      "quickbooks": [
+        {
+          "entity": "Purchase",
+          "id": "223",
+          "total_cents": 84893
+        },
+        {
+          "entity": "Payment",
+          "id": "224",
+          "total_cents": 0,
+          "UnappliedAmt": 0,
+          "applied": [
+            {
+              "type": "Expense",
+              "id": "223",
+              "amount_cents": 84893
+            },
+            {
+              "type": "CreditMemo",
+              "id": "218",
+              "amount_cents": 84893
+            }
+          ]
+        }
+      ],
+      "stripe": {
+        "reference": "…07ECEFrg",
+        "intent": "…03BF7XXV",
+        "status": "succeeded",
+        "amount_cents": 84893
+      }
+    },
+    {
+      "sequence": 13,
+      "type": "refund",
+      "amount_cents": 53452,
+      "quickbooks": [
+        {
+          "entity": "Purchase",
+          "id": "225",
+          "total_cents": 53452
+        },
+        {
+          "entity": "Payment",
+          "id": "226",
+          "total_cents": 0,
+          "UnappliedAmt": 0,
+          "applied": [
+            {
+              "type": "Expense",
+              "id": "225",
+              "amount_cents": 53452
+            },
+            {
+              "type": "CreditMemo",
+              "id": "218",
+              "amount_cents": 4805
+            },
+            {
+              "type": "CreditMemo",
+              "id": "219",
+              "amount_cents": 30247
+            },
+            {
+              "type": "CreditMemo",
+              "id": "220",
+              "amount_cents": 18400
+            }
+          ]
+        }
+      ],
+      "stripe": {
+        "reference": "…1H0HaHiQ",
+        "intent": "…1VVIb8vL",
+        "status": "succeeded",
+        "amount_cents": 53452
+      }
+    }
+  ]
+}

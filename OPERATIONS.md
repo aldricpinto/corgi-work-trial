@@ -63,7 +63,7 @@ For a read-only rehearsal, open DEBRIEF-001 and preview June 24, 2026 without sa
 
 Both POST routes require the broker role. First add `?preview=true`, then submit the same financial inputs and the returned `preview_token` without that query parameter. A stale or duplicate confirmation returns HTTP 409. Review a fresh preview before trying again.
 
-- `/policies/{id}/endorsements` accepts `coverage_name`, `effective_date` and `full_term_premium_cents`. The MVP supports one additional coverage. A new charge must round to at least one cent.
+- `/policies/{id}/endorsements` accepts `coverage_name`, `effective_date` and `full_term_premium_cents`. Coverage names must be unique within a policy, ignoring case and surrounding whitespace. A new charge must round to at least one cent.
 - `/coverages/{id}/corrections` accepts `effective_date` and requires a nonblank `reason` on confirmation. A valid date change with no cent difference still creates a historical record.
 
 Previews do not call Stripe. A balance-changing confirmation closes an open unpaid Checkout. Submitted or unresolved payments block the change until resolved. The policyholder can start a fresh checkout for the new balance.
